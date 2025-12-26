@@ -1,12 +1,34 @@
-{% extends 'core/base.html' %}
+{% extends 'base.html' %}
 {% block title %}Page Not Found{% endblock %}
 
 {% block extra_css %}
 <style>
-    .error-container { text-align: center; padding: 5rem 2rem; }
-    .error-code { font-size: 4rem; color: #e74c3c; font-weight: bold; }
-    .error-message { font-size: 1.5rem; color: #2c3e50; margin: 1rem 0; }
-    .error-link { display: inline-block; margin-top: 2rem; padding: 0.75rem 2rem; background: #3498db; color: white; text-decoration: none; border-radius: 4px; }
+    .error-container {
+        text-align: center;
+        padding: 5rem 2rem;
+    }
+
+    .error-code {
+        font-size: 4rem;
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+    .error-message {
+        font-size: 1.5rem;
+        color: #2c3e50;
+        margin: 1rem 0;
+    }
+
+    .error-link {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.75rem 2rem;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+    }
 </style>
 {% endblock %}
 

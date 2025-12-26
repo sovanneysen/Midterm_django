@@ -19,11 +19,11 @@ def login_view(request):
             request.session['user_id'] = username
             request.session['username'] = username
             messages.success(request, f'Welcome back, {username}!')
-            return redirect('dashboard')
+            return redirect('dashboard_view')
         else:
             messages.error(request, 'Invalid username or password!')
     
-    return render(request, 'core/login.html')
+    return render(request, 'login.html')
 
 @login_required_custom
 def dashboard_view(request):
@@ -34,7 +34,7 @@ def dashboard_view(request):
             {'name': 'ScoreApp', 'url': 'score_list', 'icon': '📊'}
         ]
     }
-    return render(request, 'core/dashboard.html', context)
+    return render(request, 'dashboard.html', context)
 
 def logout_view(request):
     if 'user_id' in request.session:
@@ -42,7 +42,7 @@ def logout_view(request):
         del request.session['user_id']
         del request.session['username']
         messages.success(request, f'Goodbye, {username}! See you soon.')
-    return redirect('login')
+    return redirect('login_view')
 
 def custom_404(request, exception):
-    return render(request, 'core/404.html', status=404)
+    return render(request, '404.html', status=404)

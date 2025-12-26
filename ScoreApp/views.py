@@ -12,7 +12,7 @@ def score_list(request):
         request.session.modified = True
     
     scores = request.session.get('scores', [])
-    return render(request, 'scoreapp/list.html', {'scores': scores})
+    return render(request, 'list.html', {'scores': scores})
 
 @login_required_custom
 def score_add(request):
@@ -35,7 +35,7 @@ def score_add(request):
         messages.success(request, f'Score for {new_score["student_name"]} added successfully!')
         return redirect('score_list')
     
-    return render(request, 'scoreapp/add.html')
+    return render(request, 'add.html')
 
 @login_required_custom
 def score_edit(request, score_id):
@@ -57,7 +57,7 @@ def score_edit(request, score_id):
         messages.success(request, 'Score updated successfully!')
         return redirect('score_list')
     
-    return render(request, 'scoreapp/edit.html', {'score': score})
+    return render(request, 'edit.html', {'score': score})
 
 @login_required_custom
 def score_delete(request, score_id):

@@ -3,6 +3,7 @@ from django.shortcuts import redirect
 from django.contrib import messages
 
 def login_required_custom(view_func):
+    """Decorator to check if user is logged in via session"""
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
         if 'user_id' not in request.session:
@@ -12,6 +13,7 @@ def login_required_custom(view_func):
     return wrapper
 
 def logout_required(view_func):
+    """Decorator to prevent logged-in users from accessing login page"""
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
         if 'user_id' in request.session:

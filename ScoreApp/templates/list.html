@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% block title %}Scores - MIS_PROJECT{% endblock %}
+
+{% block extra_css %}
+<style>
+    .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .app-header h1 {
+        color: #2c3e50;
+        margin: 0;
+        font-size: 2rem;
+        flex: 1;
+    }
+    
+    .header-controls {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+        padding: 0.85rem 1.75rem;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+    
+    .record-count {
+        color: white;
+        background: rgba(0,0,0,0.3);
+        padding: 0.6rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    th {
+        background: #34495e;
+        color: white;
+        padding: 1.2rem;
+        text-align: left;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+    
+    td {
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid #ecf0f1;
+    }
+    
+    tbody tr {
+        transition: background-color 0.2s ease;
+    }
+    
+    tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .score-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+    
+    .score-excellent {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .score-good {
+        background: #cfe2ff;
+        color: #084298;
+    }
+    
+    .score-average {
+        background: #fff3cd;
+        color: #664d03;
+    }
+    
+    .actions {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn-sm {
+        padding: 0.55rem 1rem;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+    }
+    
+    .btn-warning {
+        background: #f39c12;
+        color: white;
+    }
+    
+    .btn-warning:hover {
+        background: #e67e22;
+        transform: translateY(-1px);
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #c0392b;
+        transform: translateY(-1px);
+    }
+    
+    .empty-message {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #7f8c8d;
+        background: white;
+        border-radius: 12px;
+    }
+    
+    .empty-message p {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .empty-message a {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    
+    .empty-message a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="app-header">
+    <h1>📊 Score Management</h1>
+    <div class="header-controls">
+        <span class="record-count">Total: {{ scores|length }} records</span>
+        <a href="{% url 'score:add' %}" class="btn-primary">+ Add Score</a>
+    </div>
+</div>
+
+{% if scores %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for score in scores %}
+            <tr>
+                <td>#{{ score.id }}</td>
+                <td><strong>{{ score.student_name }}</strong></td>
+                <td>{{ score.subject }}</td>
+                <td>
+                    {% if score.score >= 80 %}
+                        <span class="score-badge score-excellent">{{ score.score }}</span>
+                    {% elif score.score >= 70 %}
+                        <span class="score-badge score-good">{{ score.score }}</span>
+                    {% else %}
+                        <span class="score-badge score-average">{{ score.score }}</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a href="{% url 'score:edit' score.id %}" class="btn-sm btn-warning">✏️ Edit</a>
+                    <a href="{% url 'score:delete' score.id %}" class="btn-sm btn-danger" onclick="return confirm('Delete this score?')">🗑️ Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-message">
+    <p>📭 No scores added yet.</p>
+    <a href="{% url 'score:add' %}">Create your first score record</a>
+</div>
+{% endif %}
+{% endblock %}

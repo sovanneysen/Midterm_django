@@ -14,7 +14,7 @@ def student_list(request):
         request.session.modified = True
     
     students = request.session.get('students', [])
-    return render(request, 'studentapp/list.html', {'students': students})
+    return render(request, 'list.html', {'students': students})
 
 @login_required_custom
 def student_add(request):
@@ -38,7 +38,7 @@ def student_add(request):
         messages.success(request, f'Student {new_student["name"]} added successfully!')
         return redirect('student_list')
     
-    return render(request, 'studentapp/add.html')
+    return render(request, 'add.html')
 
 @login_required_custom
 def student_edit(request, student_id):
@@ -60,7 +60,7 @@ def student_edit(request, student_id):
         messages.success(request, f'Student {student["name"]} updated successfully!')
         return redirect('student_list')
     
-    return render(request, 'studentapp/edit.html', {'student': student})
+    return render(request, 'edit.html', {'student': student})
 
 @login_required_custom
 def student_delete(request, student_id):
